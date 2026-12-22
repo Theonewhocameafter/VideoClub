@@ -59,6 +59,10 @@ public class Game {
         availableCopies--;
         return true;
     }
+    
+    public synchronized void returnCopy() {
+        availableCopies++;
+    }
 
     @Override
     public boolean equals(Object o) {
