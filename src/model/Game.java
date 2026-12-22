@@ -48,9 +48,16 @@ public class Game {
         return platforms;
     }
 
-    // la lógica de préstamos está separada
     public synchronized int getAvailableCopies() {
         return availableCopies;
+    }
+    
+    public synchronized boolean tryBorrow() {
+        if (availableCopies <= 0) {
+            return false;
+        }
+        availableCopies--;
+        return true;
     }
 
     @Override
