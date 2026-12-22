@@ -17,6 +17,11 @@ public class GameService {
 	private Map<Long, Rental> rentals;
 	private final AtomicLong rentalIdGenerator = new AtomicLong();
 
+	public GameService() {
+		
+	}
+	
+	
 	public GameService(Map<Long, Game> games, Set<Long> clients, Map<Long, Rental> rentals) {
 		this.games = new ConcurrentHashMap<Long, Game>();
 		this.customers = clients;
