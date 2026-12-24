@@ -11,7 +11,7 @@ public class GameClient {
 
 	private final Scanner scanner;
 
-	private static final String BASE_URL = "https://localhost:8080";
+	private static final String BASE_URL = "http://localhost:8080";
 	private static final HttpClient client = HttpClient.newHttpClient();
 
 	public GameClient() {
