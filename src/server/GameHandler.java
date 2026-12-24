@@ -27,9 +27,10 @@ public class GameHandler implements HttpHandler {
 		
 		if("/games".equals(path) || path.startsWith("/games/")) {
 			handleGames(exchange, path);
+		} else if("/games".equals(path) || path.startsWith("/rentals/")){
+			handleRentals(exchange, path);
 		}
 		
-		// TODO: the rest of the logic with plaintext (rentals)
 	}
 
 	private void handleGames(HttpExchange exchange, String path) throws IOException {
@@ -70,7 +71,17 @@ public class GameHandler implements HttpHandler {
 		
 	}
 	
-	// TODO: handleRentals with plainText
+	
+	private void handleRentals(HttpExchange exchange, String path) throws IOException {
+		
+		if(!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+			sendResponse(exchange, 405, "Method not allowed");
+			return;
+		}
+		
+		//TODO: when changing to JSON, I'll complete the full handle logic
+		
+	}
 	
 	// no ApiResponse. Just for now I will use plain text
 	private void sendResponse(HttpExchange exchange,int statusCode, String body) throws IOException {
