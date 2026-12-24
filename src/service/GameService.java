@@ -18,7 +18,7 @@ public class GameService {
 	private final AtomicLong rentalIdGenerator = new AtomicLong();
 
 	public GameService() {
-		
+		createInitialData();
 	}
 	
 	
